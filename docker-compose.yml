@@ -1,0 +1,54 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./apps/backend
+    command: ["npm", "run", "start"]
+    env_file: .env
+    environment:
+      PORT: 4000
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      FILE_STORAGE_PATH: ${FILE_STORAGE_PATH:-/data/uploads}
+    volumes:
+      - ./apps/backend:/app
+      - backend_uploads:/data/uploads
+    ports:
+      - "4000:4000"
+    depends_on: []
+
+  worker:
+    build:
+      context: ./apps/worker
+    command: ["npm", "run", "start"]
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      QUEUE_PREFIX: ${QUEUE_PREFIX:-gem-intel}
+    volumes:
+      - ./apps/worker:/app
+    depends_on: []
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    command: ["npm", "run", "dev"]
+    env_file: .env
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000/api/v1}
+    volumes:
+      - ./apps/frontend:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  backend_uploads: {}
+

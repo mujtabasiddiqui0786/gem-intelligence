@@ -1,0 +1,67 @@
+export enum UserRole {
+  OWNER = "OWNER",
+  STAFF = "STAFF",
+  CONSULTANT = "CONSULTANT",
+  ADMIN = "ADMIN"
+}
+
+export enum PlanTier {
+  FREE = "FREE",
+  STARTER = "STARTER",
+  PRO = "PRO",
+  ENTERPRISE = "ENTERPRISE"
+}
+
+export enum TenderDecision {
+  UNDECIDED = "UNDECIDED",
+  CONSIDER = "CONSIDER",
+  BID = "BID",
+  IGNORE = "IGNORE"
+}
+
+export enum UploadFileType {
+  GEM_CSV = "GEM_CSV",
+  ORDERS_CSV = "ORDERS_CSV",
+  PAYMENTS_CSV = "PAYMENTS_CSV",
+  GENERIC_PDF = "GENERIC_PDF"
+}
+
+export enum UploadStatus {
+  UPLOADED = "UPLOADED",
+  PROCESSING = "PROCESSING",
+  PROCESSED = "PROCESSED",
+  ERROR = "ERROR"
+}
+
+export enum NotificationType {
+  NEW_TENDER = "NEW_TENDER",
+  TENDER_CLOSING = "TENDER_CLOSING",
+  PAYMENT_OVERDUE = "PAYMENT_OVERDUE",
+  GENERIC = "GENERIC"
+}
+
+export enum NotificationChannel {
+  EMAIL = "EMAIL",
+  WHATSAPP = "WHATSAPP",
+  IN_APP = "IN_APP"
+}
+
+export enum NotificationStatus {
+  PENDING = "PENDING",
+  SENT = "SENT",
+  FAILED = "FAILED"
+}
+
+export enum OrderStatus {
+  ONGOING = "ONGOING",
+  COMPLETED = "COMPLETED",
+  CANCELLED = "CANCELLED"
+}
+
+export enum QueueName {
+  TENDER_AI_ANALYSIS = "TENDER_AI_ANALYSIS",
+  ORG_TENDER_SCORING = "ORG_TENDER_SCORING",
+  ORG_UPLOAD_PARSING = "ORG_UPLOAD_PARSING",
+  NOTIFICATION_DISPATCH = "NOTIFICATION_DISPATCH"
+}
+
